@@ -32,9 +32,9 @@ layout: page
 <section id="signup">
   <h2>{% if page.price == "paid" %}Interested? Start here{% else %}Get started{% endif %}</h2>
   {% if page.price == "paid" %}
-  <p>Submit the form to see the payment step. After payment, follow the link provided by the payment provider to access the resource.</p>
+  <p>Enter your email below. The form confirmation will take you to the secure checkout. The payment provider will direct you to the course after successful payment.</p>
   {% else %}
-  <p>Enter your email in the form. After submitting, follow the next-step link on the Google Forms confirmation page.</p>
+  <p>Enter your email below. After submitting, follow the course link on the Google Forms confirmation page.</p>
   {% endif %}
   <iframe
     src="{{ page.signup_form_embed | escape }}"
@@ -46,6 +46,17 @@ layout: page
     style="max-width: 640px; border: 0"
   ></iframe>
 </section>
+{% elsif page.type == "course" %}
+<section id="signup">
+  <h2>Course signup</h2>
+  {% if page.price == "paid" %}
+  <p>This course costs <strong>{{ page.price_display | default: "₦1,500" | escape }}</strong>. The email signup form is not connected yet. Once added, its confirmation will direct you to the secure payment options. The USD checkout should be set to the equivalent of ₦1,500 by the payment provider.</p>
+  {% if page.destination_url %}<p>After successful payment, the provider will send you to the course destination.</p>{% endif %}
+  {% else %}
+  <p>This course is free. The email signup form is not connected yet. Once added, its confirmation will direct you to the course.</p>
+  {% if page.destination_url %}<p>After signup, follow the course link on the Google Forms confirmation page.</p>{% endif %}
+  {% endif %}
+</section>
 {% elsif page.type != "video" %}
 <section id="signup">
   <h2>Get started</h2>
@@ -53,4 +64,8 @@ layout: page
 </section>
 {% endif %}
 
+{% if page.type == "course" %}
+<p><a href="{{ '/courses/' | relative_url }}">← Back to courses</a></p>
+{% else %}
 <p><a href="{{ '/' | relative_url }}#opportunities">← Back to opportunities</a></p>
+{% endif %}

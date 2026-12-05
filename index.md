@@ -10,6 +10,8 @@ I share opportunities and useful resources I find so more people can take
 their next step. Explore the items below to learn more and find out how to
 participate.
 
+<p><a href="{{ '/courses/' | relative_url }}">Browse courses</a></p>
+
 <h2 id="opportunities" class="hr-bottom">Opportunities and resources</h2>
 
 {% assign opportunities = site.opportunities | sort: "title" %}

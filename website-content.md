@@ -13,6 +13,9 @@ opportunities. Open an item to read its details and find out how to take part.
 Videos may be watched here; other resources may be hosted by an external
 provider.
 
+Browse available courses on the [Courses page]({{ '/courses/' | relative_url }}),
+where you can filter between free and paid courses.
+
 Some opportunities ask for your email through a signup form before showing the
 next step. Free resources may link directly to the material. Paid resources
 may send you to a payment provider, which controls access after payment.

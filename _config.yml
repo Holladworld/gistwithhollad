@@ -20,8 +20,8 @@ plugins:               [jekyll-include-cache]
 menu:
   - name:               Home
     url:                /
-  - name:               Opportunities
-    url:                /#opportunities
+  - name:               Courses
+    url:                /courses/
 
 collections:
   opportunities:
