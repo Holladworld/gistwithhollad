@@ -22,6 +22,8 @@ menu:
     url:                /
   - name:               Courses
     url:                /courses/
+  - name:               Products
+    url:                /products/
 
 collections:
   opportunities:

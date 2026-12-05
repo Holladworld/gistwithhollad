@@ -24,17 +24,16 @@ confirmation message to link to the next step. For paid resources, use the
 payment provider to control access after payment; GitHub Pages cannot protect
 private links.
 
-Course-specific information is on the Courses page. Configure each course's
-Google Form embed URL in its `signup_form_embed` front matter field. Set the
-free course form's confirmation message to link to OpenClassrooms. For the paid
-AI course, set its form confirmation to `/courses/gen-ai-intensive-payment/`,
-then add your hosted Paystack or Flutterwave URLs to that page's
-`checkout_url_ngn` and `checkout_url_usd` fields. Set the USD checkout amount
-to the equivalent you choose for ₦1,500, and configure successful payments to
-redirect to Kaggle. GitHub Pages cannot create or verify payments itself.
-Google Forms can show a next-step link after email submission, but GitHub Pages
-cannot enforce email signup or protect a public course link. The sample course
-signup forms and payment links still need to be created and connected.
+Manage courses and digital products through the Sveltia CMS admin at `/admin/`.
+See [ADMIN_SETUP.md](ADMIN_SETUP.md) to deploy its Cloudflare authentication
+Worker and connect the catalog. Only cover images should be uploaded to this
+public repository; paid files need a delivery service that protects downloads.
+
+The sample course Google Forms and hosted payment links still need to be
+created and connected. The paid AI course uses the `/courses/gen-ai-intensive-payment/`
+page, with checkout URLs in `checkout_url_ngn` and `checkout_url_usd`. Configure
+successful payments to deliver the product or redirect to the course. GitHub
+Pages cannot create or verify payments or enforce email signup.
 
 ## Deploy
 

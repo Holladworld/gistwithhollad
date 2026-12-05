@@ -13,8 +13,9 @@ opportunities. Open an item to read its details and find out how to take part.
 Videos may be watched here; other resources may be hosted by an external
 provider.
 
-Browse available courses on the [Courses page]({{ '/courses/' | relative_url }}),
-where you can filter between free and paid courses.
+Browse [Courses]({{ '/courses/' | relative_url }}) and
+[Products]({{ '/products/' | relative_url }}). Courses can be filtered by price;
+products can be filtered by format.
 
 Some opportunities ask for your email through a signup form before showing the
 next step. Free resources may link directly to the material. Paid resources

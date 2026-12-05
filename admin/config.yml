@@ -1,0 +1,97 @@
+backend:
+  name: github
+  repo: Holladworld/gistwithhollad
+  branch: main
+  auth_type: additions
+  base_url: https://YOUR-CLOUDFLARE-WORKER.workers.dev
+
+site_url: https://holladworld.github.io/gistwithhollad
+locale: en
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  - name: catalog
+    label: Courses and products
+    folder: _opportunities
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Short description
+        name: description
+        widget: text
+      - label: Catalog type
+        name: type
+        widget: select
+        options:
+          - label: Course
+            value: course
+          - label: Digital product
+            value: product
+      - label: Product format
+        name: format
+        widget: select
+        options:
+          - label: External course
+            value: external_course
+          - label: Video
+            value: video
+          - label: Download
+            value: download
+          - label: PDF
+            value: pdf
+          - label: eBook
+            value: ebook
+          - label: External link
+            value: link
+          - label: Community
+            value: community
+          - label: Other
+            value: other
+      - label: Cover image
+        name: image
+        widget: image
+        required: false
+      - label: Access
+        name: price
+        widget: select
+        options:
+          - label: Free
+            value: free
+          - label: Paid
+            value: paid
+      - label: Price display
+        name: price_display
+        widget: string
+        required: false
+        hint: "Example: ₦1,500 or $5. Keep this empty for free items."
+      - label: Email signup form embed URL
+        name: signup_form_embed
+        widget: string
+        required: false
+      - label: Free resource destination URL
+        name: destination_url
+        widget: string
+        required: false
+        hint: "Only use public links here. Do not put paid/private download links in this public repository."
+      - label: Free public download
+        name: public_file
+        widget: file
+        required: false
+        hint: "Uploads to the public website. Use only for free files; never upload paid or private content here."
+      - label: Payment options page
+        name: payment_page
+        widget: string
+        required: false
+      - label: YouTube video ID
+        name: youtube_id
+        widget: string
+        required: false
+      - label: Full details
+        name: body
+        widget: markdown
