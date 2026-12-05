@@ -1,0 +1,56 @@
+---
+layout: page
+---
+
+{% if page.image %}
+<div class="img-wrapper lead aspect-ratio sixteen-nine">
+  {% include_cached components/hy-img.html img=page.image alt=page.title width=864 height=486 %}
+</div>
+{% endif %}
+
+{{ content }}
+
+{% if page.type == "video" and page.youtube_id %}
+<section>
+  <h2>Watch the video</h2>
+  <div class="img-wrapper lead aspect-ratio sixteen-nine">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/{{ page.youtube_id | escape }}"
+      title="{{ page.title | escape }}"
+      width="100%"
+      height="100%"
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+    ></iframe>
+  </div>
+</section>
+{% endif %}
+
+{% if page.signup_form_embed %}
+<section id="signup">
+  <h2>{% if page.price == "paid" %}Interested? Start here{% else %}Get started{% endif %}</h2>
+  {% if page.price == "paid" %}
+  <p>Submit the form to see the payment step. After payment, follow the link provided by the payment provider to access the resource.</p>
+  {% else %}
+  <p>Enter your email in the form. After submitting, follow the next-step link on the Google Forms confirmation page.</p>
+  {% endif %}
+  <iframe
+    src="{{ page.signup_form_embed | escape }}"
+    title="Email signup for {{ page.title | escape }}"
+    width="100%"
+    height="900"
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"
+    style="max-width: 640px; border: 0"
+  ></iframe>
+</section>
+{% elsif page.type != "video" %}
+<section id="signup">
+  <h2>Get started</h2>
+  <p>Signup details for this opportunity will be added soon.</p>
+</section>
+{% endif %}
+
+<p><a href="{{ '/' | relative_url }}#opportunities">← Back to opportunities</a></p>

@@ -1,9 +1,10 @@
 node_modules
 vendor
 .bundle
+.jekyll-cache
 .sass-cache
 .jekyll-metadata
-.jekyll-cache
+_site
 .ruby-lsp
 *.gem
 

@@ -1,12 +1,34 @@
 lang:                  en
-title:                 Hydejack
-copyright:             © 2024. All rights reserved.
+title:                 Holland Esther
+short_title:           gistwithhollad
+tagline:               Opportunities, resources, and learning for your next step.
+description:           Holland Esther, also known as gistwithhollad, shares opportunities and learning resources.
+copyright:             © 2026 Holland Esther.
 
 accent_image:          /assets/img/sidebar-bg.jpg
 accent_color:          rgb(79,177,186)
 theme_color:           rgb(25,55,71)
 
 google_fonts:          false
+plugins:               [jekyll-include-cache]
+
+menu:
+  - name:               Home
+    url:                /
+  - name:               Opportunities
+    url:                /#opportunities
+
+collections:
+  opportunities:
+    output:             true
+
+defaults:
+  - scope:
+      path:             ""
+      type:             opportunities
+    values:
+      layout:           opportunity
+      permalink:        /opportunities/:name/
 
 hydejack:
   post_addons:         [about, newsletter, related, random, comments]
@@ -35,7 +57,7 @@ hydejack:
 
   dark_mode:
     always:            false
-    dynamic:           true
+    dynamic:           false
     sunrise:           6
     sunset:            18
     icon:              true
