@@ -1,10 +1,10 @@
 ---
 layout: home
-title: Holland Esther
+title: Hollad Esther
 description: Opportunities, resources, and learning for your next step.
 ---
 
-Hi, I'm **Holland Esther**, also known as **gistwithhollad**.
+Hi, I'm **Hollad Esther**, also known as **gistwithhollad**.
 
 I share opportunities and useful resources I find so more people can take
 their next step. Explore the items below to learn more and find out how to

@@ -1,13 +1,18 @@
 lang:                  en
-title:                 Holland Esther
+title:                 Hollad Esther
 short_title:           gistwithhollad
 tagline:               Opportunities, resources, and learning for your next step.
-description:           Holland Esther, also known as gistwithhollad, shares opportunities and learning resources.
-copyright:             © 2026 Holland Esther.
+description:           Hollad Esther, also known as gistwithhollad, shares opportunities and learning resources.
+copyright:             © 2026 Hollad Esther.
+legal:
+  - name:               Notice
+    url:                /notice/
+  - name:               Website content
+    url:                /website-content/
 
 accent_image:          /assets/img/sidebar-bg.jpg
-accent_color:          rgb(79,177,186)
-theme_color:           rgb(25,55,71)
+accent_color:          rgb(0,82,204)
+theme_color:           rgb(0,0,0)
 
 google_fonts:          false
 plugins:               [jekyll-include-cache]
@@ -51,7 +56,7 @@ hydejack:
 
   use_lsi:             true
   cookies_banner:      true
-  advertise:           true
+  advertise:           false
   hide_dates:          false
   hide_last_modified:  false
 
