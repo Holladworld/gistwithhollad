@@ -180,7 +180,12 @@ em{font-style:italic;font-weight:600;color:var(--purple)}
 .review-invite h3{font-size:clamp(23px,3.2vw,30px);font-weight:600}
 .review-invite p{color:#3B3044;font-size:17px;line-height:1.65;margin-top:10px;max-width:38rem}
 .review-invite .btn{justify-self:start}
-@media(min-width:900px){.review-invite{grid-template-columns:1fr auto;padding:46px 50px}.review-invite .btn{justify-self:end}}
+.google-stars{display:flex;gap:3px;color:#E8890C;margin-bottom:14px}
+.google-stars svg{width:23px;height:23px}
+.google-g{background:#fff;border-radius:50%;padding:2.5px}
+.review-actions{display:grid;gap:12px;justify-self:stretch}
+.review-actions .btn{justify-self:stretch;width:100%}
+@media(min-width:900px){.review-invite{grid-template-columns:1fr auto;padding:46px 50px}.review-actions{min-width:300px}}
 
 /* pricing — scannable comparison */
 .pricing{background:var(--lilac-soft)}
@@ -274,18 +279,20 @@ em{font-style:italic;font-weight:600;color:var(--purple)}
 }
 @media(max-width:380px){.bookshelf{height:592px}.book-cover{flex-basis:166px}.book-copy h3{font-size:21px}}
 
-/* modal — a torn-out page */
-.gist-modal{border:1.5px solid var(--ink);padding:0;width:min(820px,calc(100vw - 28px));max-height:calc(100dvh - 36px);border-radius:2px;overflow:hidden;background:var(--paper);color:var(--ink)}
+/* modal — a torn-out page. The dialog is pinned to the viewport height and
+   only .gist-modal-body scrolls, so a long gist always reaches its end. */
+.gist-modal{border:1.5px solid var(--ink);padding:0;width:min(820px,calc(100vw - 28px));height:calc(100vh - 36px);height:calc(100dvh - 36px);max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);border-radius:2px;overflow:hidden;background:var(--paper);color:var(--ink)}
 .gist-modal::backdrop{background:rgba(27,18,32,.72)}
-.gist-modal[open]{animation:gist-in .3s ease}
+.gist-modal[open]{display:flex;flex-direction:column;animation:gist-in .3s ease}
 @keyframes gist-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.gist-modal-inner{display:grid;grid-template-columns:248px 1fr;max-height:calc(100dvh - 36px)}
-.gist-modal-cover{position:relative;min-height:100%;background:var(--purple-deep)}
+.gist-modal-inner{flex:1 1 auto;min-height:0;height:100%;display:grid;grid-template-columns:248px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.gist-modal-cover{position:relative;min-height:0;overflow:hidden;background:var(--purple-deep)}
+html.gist-locked,body.gist-locked{overflow:hidden}
 .gist-modal-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gist-modal-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(27,18,32,.6))}
 .gist-modal-cover .cover-badge{top:18px;left:18px}
 .gist-modal-cover .cover-author{left:18px;bottom:18px}
-.gist-modal-body{overflow-y:auto;padding:44px 44px calc(38px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overscroll-behavior:contain}
+.gist-modal-body{min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;scrollbar-gutter:stable;padding:44px 44px calc(38px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .gist-modal-close{position:absolute;z-index:3;top:0;right:0;width:48px;height:48px;border:0;display:grid;place-items:center;background:var(--ink);color:var(--paper);transition:background .18s}
 .gist-modal-close:hover{background:var(--purple)}
 .gist-modal-close svg{width:20px;height:20px}
@@ -311,8 +318,9 @@ em{font-style:italic;font-weight:600;color:var(--purple)}
 .gist-next:hover{background:var(--ink);color:var(--paper)}
 .gist-next svg{width:18px;height:18px;flex:none}
 @media(max-width:700px){
-  .gist-modal-inner{grid-template-columns:1fr}
-  .gist-modal-cover{height:188px;min-height:188px}
+  .gist-modal{width:calc(100vw - 20px);height:calc(100vh - 20px);height:calc(100dvh - 20px);max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}
+  .gist-modal-inner{grid-template-columns:minmax(0,1fr);grid-template-rows:188px minmax(0,1fr)}
+  .gist-modal-cover{height:auto;min-height:0}
   .gist-modal-body{padding:32px 24px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .gist-modal-actions .btn{flex-basis:100%}
 }
@@ -410,6 +418,14 @@ body.past-hero .mobile-bar{display:grid}
   .gist-modal[open]{animation:none}
 }
 </style>
+<meta name="description" content="Hollad helps founders build businesses that can run without them. One system: Build, Run, Keep. Book a free 30-minute business diagnosis.">
+<meta property="og:title" content="Hollad | I Build And Run Your Business For You">
+<meta property="og:description" content="One system. One builder. Your business, built, structured, and managed for you, so it can run without you.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hollad | I Build And Run Your Business For You">
+<meta name="twitter:description" content="One system. One builder. Your business, built, structured, and managed for you, so it can run without you.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%237B00A8%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2744%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2736%27%20fill%3D%27%23FFC107%27%20text-anchor%3D%27middle%27%3EH%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 
@@ -592,10 +608,14 @@ body.past-hero .mobile-bar{display:grid}
       </div>
       <div class="review-invite">
         <div>
-          <h3>Already worked with me?</h3>
-          <p>I&rsquo;d love to share your experience here, in your own words — it helps the next founder know what working with Hollad is really like. Send me your review and I&rsquo;ll add it to this page.</p>
+          <span class="google-stars" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></span>
+          <h3>Worked with me? Leave a Google review.</h3>
+          <p>Your review on Google, in your own words, helps the next founder know what working with Hollad is really like. Thinking of working with me? Read what clients say about GistwithHollad on Google first.</p>
         </div>
-        <a class="btn btn-purple" href="https://instagram.com/gistwithhollad" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>Share your experience — DM @gistwithhollad</a>
+        <div class="review-actions">
+          <a class="btn btn-purple" href="https://www.google.com/search?q=GistwithHollad+reviews" target="_blank" rel="noopener"><svg class="google-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Leave a Google Review</a>
+          <a class="btn btn-outline" href="https://www.google.com/search?q=GistwithHollad+reviews" target="_blank" rel="noopener"><svg class="google-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Read Reviews on Google</a>
+        </div>
       </div>
     </div>
   </section>
@@ -1102,11 +1122,21 @@ function fillGist(index){
   modalNext.firstChild.textContent="Next: Gist "+next.no+" ";
   modalBody.scrollTop=0;
 }
+function lockPageScroll(){
+  document.documentElement.classList.add("gist-locked");
+  document.body.classList.add("gist-locked");
+}
+function unlockPageScroll(){
+  document.documentElement.classList.remove("gist-locked");
+  document.body.classList.remove("gist-locked");
+}
 function openGist(index,trigger){
   fillGist(index);lastTrigger=trigger||null;
   if(typeof gistModal.showModal==="function"){if(!gistModal.open){gistModal.showModal();}}
   else{gistModal.setAttribute("open","");}
-  modalClose.focus();
+  lockPageScroll();
+  modalBody.scrollTop=0;
+  modalClose.focus({preventScroll:true});
 }
 var canHover=window.matchMedia("(hover: hover) and (pointer: fine)");
 books.forEach(function(book,index){
@@ -1131,13 +1161,15 @@ document.querySelectorAll("[data-gist-open]").forEach(function(button){
 modalClose.addEventListener("click",function(){gistModal.close();});
 gistModal.addEventListener("click",function(event){if(event.target===gistModal){gistModal.close();}});
 gistModal.addEventListener("close",function(){
-  if(lastTrigger&&document.contains(lastTrigger)){lastTrigger.focus();}
+  unlockPageScroll();
+  if(lastTrigger&&document.contains(lastTrigger)){lastTrigger.focus({preventScroll:true});}
   lastTrigger=null;
 });
 modalNext.addEventListener("click",function(){
   fillGist((currentGist+1)%GISTS.length);
   openBook(currentGist);
-  modalClose.focus();
+  modalBody.scrollTop=0;
+  modalClose.focus({preventScroll:true});
 });
 modalBook.addEventListener("click",function(){lastTrigger=null;gistModal.close();});
 })();
