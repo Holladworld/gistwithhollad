@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://holladworld.github.io/gistwithhollad/sitemap.xml
